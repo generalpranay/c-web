@@ -1,42 +1,46 @@
 <?php
+/**
+ * Fallback template. WordPress uses this when no more specific template exists.
+ *
+ * @package Sahtu_Institutional
+ */
 
 get_header();
 ?>
-
-<div class="max-w-container-max mx-auto px-gutter py-xl">
+<section class="sui-container" style="padding-block: 40px;">
     <?php if ( have_posts() ) : ?>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+        <?php if ( ! is_front_page() && is_home() ) : ?>
+            <header class="sui-sec-head">
+                <h1 class="sui-sec-title"><?php single_post_title(); ?></h1>
+            </header>
+        <?php endif; ?>
+
+        <div class="sui-post-list">
             <?php while ( have_posts() ) : the_post(); ?>
-                <div class="group flex flex-col bg-surface rounded-xl overflow-hidden tonal-elevation border border-outline-variant/30 hover:-translate-y-2 transition-transform duration-300">
+                <article <?php post_class( 'sui-post-item' ); ?>>
                     <?php if ( has_post_thumbnail() ) : ?>
-                        <div class="h-48 overflow-hidden">
-                            <?php the_post_thumbnail( 'medium_large', array( 'class' => 'w-full h-full object-cover group-hover:scale-110 transition-transform duration-700' ) ); ?>
-                        </div>
-                    <?php endif; ?>
-                    <div class="p-md flex-grow flex flex-col">
-                        <h2 class="font-headline-md text-headline-md mb-sm group-hover:text-primary transition-colors">
-                            <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
-                        </h2>
-                        <div class="font-body-md text-body-md text-on-surface-variant mb-md line-clamp-3">
-                            <?php the_excerpt(); ?>
-                        </div>
-                        <a class="mt-auto font-label-md text-label-md text-primary font-bold hover:underline flex items-center gap-xs"
-                           href="<?php the_permalink(); ?>">
-                            Read More <span class="material-symbols-outlined">arrow_forward</span>
+                        <a class="sui-post-item__thumb" href="<?php the_permalink(); ?>">
+                            <?php the_post_thumbnail( 'sui-news-thumb', array( 'loading' => 'lazy' ) ); ?>
                         </a>
-                    </div>
-                </div>
+                    <?php endif; ?>
+                    <p class="t-mono" style="color: var(--sui-orange); margin-bottom: 6px;"><?php echo esc_html( get_the_date() ); ?></p>
+                    <h2 class="t-headline-md" style="margin-bottom: 8px;">
+                        <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+                    </h2>
+                    <div class="sui-muted t-body"><?php the_excerpt(); ?></div>
+                </article>
             <?php endwhile; ?>
         </div>
-        <div class="mt-lg flex justify-center gap-sm">
+
+        <div class="sui-pagination">
             <?php the_posts_pagination( array(
-                'prev_text' => '<span class="material-symbols-outlined">arrow_back</span>',
-                'next_text' => '<span class="material-symbols-outlined">arrow_forward</span>',
+                'prev_text' => esc_html__( 'Previous', 'sahtu-institutional' ),
+                'next_text' => esc_html__( 'Next', 'sahtu-institutional' ),
             ) ); ?>
         </div>
     <?php else : ?>
-        <p class="font-body-lg text-body-lg text-on-surface-variant text-center py-xl">No stories found yet. Check back soon.</p>
+        <p class="t-body-lg sui-muted" style="padding-block: 40px;"><?php esc_html_e( 'Nothing found.', 'sahtu-institutional' ); ?></p>
     <?php endif; ?>
-</div>
-
-<?php get_footer(); ?>
+</section>
+<?php
+get_footer();

@@ -1,0 +1,185 @@
+/* ==========================================================================
+   base.css — typography scale, layout primitives, shared components.
+   Depends on tokens.css (CSS custom properties).
+   ========================================================================== */
+
+/* ---- Sticky footer scaffold (flexbox column) ---- */
+html { height: 100%; }
+
+body {
+  background: var(--sui-bg);
+  color: var(--sui-text);
+  font-family: var(--sui-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main content wrapper grows to fill available vertical space */
+.sui-main,
+main,
+#main,
+.page-content { flex: 1 0 auto; }
+
+/* Footer never shrinks and is pushed to the bottom on short pages */
+.sui-footer,
+footer {
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+/* ---- Layout container ---- */
+.sui-container {
+  width: 100%;
+  max-width: var(--sui-max-width);
+  margin-inline: auto;
+  padding-inline: var(--sui-margin-d);
+}
+@media (max-width: 768px) {
+  .sui-container { padding-inline: var(--sui-margin-m); }
+}
+
+.sui-main { display: block; }
+
+/* ---- Type scale ---- */
+.t-display {
+  font-family: var(--sui-serif);
+  font-size: 48px; line-height: 56px; font-weight: 700; letter-spacing: -0.02em;
+}
+.t-display-sm {
+  font-family: var(--sui-serif);
+  font-size: 36px; line-height: 44px; font-weight: 700; letter-spacing: -0.01em;
+}
+.t-headline {
+  font-family: var(--sui-serif);
+  font-size: 32px; line-height: 40px; font-weight: 600;
+}
+.t-headline-md {
+  font-family: var(--sui-serif);
+  font-size: 24px; line-height: 32px; font-weight: 600;
+}
+.t-body-lg { font-family: var(--sui-sans); font-size: 18px; line-height: 28px; font-weight: 400; }
+.t-body    { font-family: var(--sui-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
+.t-label {
+  font-family: var(--sui-sans);
+  font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.05em;
+}
+.t-caption { font-family: var(--sui-sans); font-size: 12px; line-height: 16px; font-weight: 400; }
+.t-mono {
+  font-family: var(--sui-mono);
+  font-size: 11px; line-height: 16px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.07em;
+}
+
+/* ---- Section title (reused across pages) ---- */
+.sui-sec-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 16px; flex-wrap: wrap;
+  padding-bottom: 10px; margin-bottom: 22px;
+  border-bottom: 2px solid var(--sui-text);
+}
+@media (prefers-color-scheme: dark) {
+  .sui-sec-head { border-bottom-color: var(--sui-orange); }
+}
+.sui-sec-title {
+  font-family: var(--sui-serif); font-size: 19px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.01em; color: var(--sui-text);
+}
+.sui-sec-link {
+  font-size: 11px; font-weight: 600; color: var(--sui-orange);
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.sui-sec-link:hover { text-decoration: underline; }
+
+/* ---- Buttons ---- */
+.btn-p, .btn-s {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px 22px; border-radius: var(--sui-radius);
+  font-size: 12px; font-weight: 600; font-family: var(--sui-sans);
+  cursor: pointer; border: 1px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+}
+.btn-p {
+  background: var(--sui-orange); color: var(--sui-on-orange);
+  border-color: var(--sui-orange);
+}
+.btn-p:hover { background: var(--sui-orange-2); border-color: var(--sui-orange-2); }
+.btn-p:active { transform: translateY(1px); }
+.btn-s {
+  background: transparent; color: var(--sui-text);
+  border: 1px solid var(--sui-text);
+}
+.btn-s:hover { background: var(--sui-text); color: var(--sui-bg); }
+
+/* ---- Chips / tags ---- */
+.sui-chip {
+  display: inline-flex; align-items: center;
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em;
+  background: var(--sui-bg-2); border: 1px solid var(--sui-border);
+  padding: 3px 10px; border-radius: var(--sui-radius); color: var(--sui-text);
+}
+
+/* ---- Links inside content ---- */
+.sui-content a { color: var(--sui-orange); text-decoration: underline; }
+.sui-content p { margin-bottom: 1em; }
+.sui-content h2, .sui-content h3 { font-family: var(--sui-serif); margin: 1.2em 0 0.5em; }
+
+/* ---- Scroll-reveal (main.js) ---- */
+[data-animate] {
+  opacity: 0; transform: translateY(16px);
+  transition: opacity 0.6s var(--sui-ease, cubic-bezier(0.16,1,0.3,1)), transform 0.6s var(--sui-ease, cubic-bezier(0.16,1,0.3,1));
+}
+[data-animate].visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  [data-animate] { opacity: 1; transform: none; }
+}
+
+/* ---- Utility ---- */
+.sui-divider { height: 1px; background: var(--sui-border); border: 0; margin: 20px 0; }
+.sui-muted { color: var(--sui-muted); }
+.person-placeholder {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%; background: var(--sui-bg-3); color: var(--sui-muted);
+}
+.person-placeholder svg { width: 42%; height: 42%; opacity: 0.6; }
+
+/* ---- WordPress core alignment / caption helpers ---- */
+.aligncenter { margin-inline: auto; }
+.alignleft { float: left; margin-right: 1.5em; }
+.alignright { float: right; margin-left: 1.5em; }
+.wp-caption-text { font-size: 12px; color: var(--sui-muted); }
+
+/* ---- Images ---- */
+/* Never overflow their containers */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Placeholder shown while images load */
+.img-placeholder {
+  background: var(--sui-bg-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sui-muted);
+  font-size: 11px;
+  font-family: var(--sui-sans);
+}
+
+/* Lazy-load fade in (JS adds .loaded once the image is ready) */
+img[loading="lazy"] {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+img[loading="lazy"].loaded,
+img.loaded { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  img[loading="lazy"] { opacity: 1; }
+}

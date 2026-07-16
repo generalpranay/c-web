@@ -24,7 +24,7 @@ services:
       WORDPRESS_DB_NAME: wordpress
     volumes:
       # Mount this theme into WordPress and make it the active theme directory.
-      - ./:/var/www/html/wp-content/themes/insightcorp
+      - ./:/var/www/html/wp-content/themes/sahtu-institutional
       - wp_data:/var/www/html
 
 volumes:

@@ -1,0 +1,82 @@
+/* ==========================================================================
+   contact.css — Contact Us page, including Contact Form 7 overrides.
+   ========================================================================== */
+
+.sui-contact { padding-block: 48px; }
+.sui-contact__grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 48px;
+  align-items: start;
+}
+.sui-contact__label { color: var(--sui-orange); margin-bottom: 10px; }
+.sui-contact__title { font-family: var(--sui-serif); font-size: 32px; font-weight: 700; color: var(--sui-text); margin-bottom: 12px; }
+.sui-contact__intro { font-size: 13px; line-height: 1.75; max-width: 460px; }
+
+.sui-contact__details { margin-top: 28px; display: flex; flex-direction: column; gap: 16px; }
+.sui-contact__row { display: flex; align-items: center; gap: 14px; }
+.sui-contact__icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; flex: 0 0 40px;
+  border-radius: 50%; background: var(--sui-bg-3); color: var(--sui-orange);
+}
+.sui-contact__icon svg { width: 20px; height: 20px; }
+.sui-contact__meta { display: flex; flex-direction: column; }
+.sui-contact__row-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: var(--sui-text); }
+.sui-contact__row-value { font-size: 13px; color: var(--sui-muted); }
+.sui-contact__social { margin-top: 24px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ---- Form (Contact Form 7 + fallbacks) ---- */
+.sui-contact__right label,
+.sui-contact__right .wpcf7-form label {
+  display: block;
+  font-family: var(--sui-sans);
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--sui-text);
+  margin-bottom: 4px;
+}
+.sui-contact__right input[type="text"],
+.sui-contact__right input[type="email"],
+.sui-contact__right input[type="tel"],
+.sui-contact__right input[type="url"],
+.sui-contact__right textarea,
+.sui-contact__right select,
+.sui-contact__right .wpcf7-form-control:not(.wpcf7-submit) {
+  width: 100%;
+  background: var(--sui-bg-2);
+  border: 1px solid var(--sui-border);
+  border-radius: var(--sui-radius);
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--sui-text);
+  font-family: var(--sui-sans);
+  margin-bottom: 14px;
+}
+.sui-contact__right input:focus,
+.sui-contact__right textarea:focus,
+.sui-contact__right select:focus,
+.sui-contact__right .wpcf7-form-control:focus {
+  outline: none;
+  border-color: var(--sui-text);
+}
+.sui-contact__right textarea,
+.sui-contact__right .wpcf7-textarea { min-height: 120px; resize: vertical; }
+.sui-contact__right .wpcf7-submit,
+.sui-contact__right button[type="submit"] {
+  background: var(--sui-orange);
+  color: var(--sui-on-orange);
+  border: 1px solid var(--sui-orange);
+  padding: 10px 24px;
+  border-radius: var(--sui-radius);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.sui-contact__right .wpcf7-submit:hover,
+.sui-contact__right button[type="submit"]:hover { background: var(--sui-orange-2); border-color: var(--sui-orange-2); }
+.wpcf7 .wpcf7-response-output { border-radius: var(--sui-radius); font-size: 12px; margin: 12px 0 0; }
+
+@media (max-width: 768px) {
+  .sui-contact__grid { grid-template-columns: 1fr; gap: 28px; }
+}

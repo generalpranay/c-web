@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Design tokens — light mode default (Sahtu United Incorporated),
+   dark mode automatic via prefers-color-scheme (Sahtu United Design System).
+   No toggle. The OS/browser setting drives everything.
+   ========================================================================== */
+
+:root {
+  /* Backgrounds */
+  --sui-bg:        #F8F5F0;   /* Ivory — page background */
+  --sui-bg-2:      #F1F5F9;   /* Slate tint — section backgrounds, cards */
+  --sui-bg-3:      #E2E8F0;   /* Slate border — dividers, borders */
+  --sui-bg-4:      #ffffff;   /* Pure white — card surfaces */
+
+  /* Text */
+  --sui-text:      #0d1c2e;   /* Deep Navy — headings and body */
+  --sui-muted:     #45464d;   /* Muted — secondary text, captions */
+
+  /* Borders */
+  --sui-border:    #E2E8F0;
+
+  /* Brand accent */
+  --sui-orange:    #954a05;   /* Burnt Orange — CTAs, active states, accent */
+  --sui-orange-2:  #fc9c56;   /* Light Orange — hover states */
+
+  /* Typography stacks */
+  --sui-serif:     'Source Serif 4', Georgia, serif;
+  --sui-sans:      'Inter', system-ui, sans-serif;
+  --sui-mono:      'Inter', monospace;
+
+  /* Inverted surfaces */
+  --sui-inv-bg:    #0d1c2e;
+  --sui-inv-text:  #ffffff;
+
+  /* Spacing / layout */
+  --sui-max-width: 1280px;
+  --sui-gutter:    24px;
+  --sui-margin-d:  64px;
+  --sui-margin-m:  20px;
+  --sui-radius:    2px;
+
+  /* Nav */
+  --sui-nav-bg:    rgba(248, 245, 240, 0.92);
+  --sui-nav-h:     64px;
+
+  /* Card surfaces */
+  --sui-card:      #f8f9ff;
+  --sui-card-alt:  #F1F5F9;
+
+  /* CTA text on orange (light) */
+  --sui-on-orange: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sui-bg:        #111415;
+    --sui-bg-2:      #1d2021;
+    --sui-bg-3:      #282a2b;
+    --sui-bg-4:      #0c0f10;
+    --sui-text:      #e1e3e4;
+    --sui-muted:     #a28d7f;
+    --sui-border:    rgba(255, 183, 131, 0.18);
+    --sui-orange:    #ffb783;
+    --sui-orange-2:  #d17b37;
+    --sui-serif:     'Newsreader', Georgia, serif;
+    --sui-sans:      'Manrope', system-ui, sans-serif;
+    --sui-mono:      'JetBrains Mono', monospace;
+    --sui-inv-bg:    #ffb783;
+    --sui-inv-text:  #3a1500;
+    --sui-nav-bg:    rgba(17, 20, 21, 0.94);
+    --sui-card:      rgba(255, 255, 255, 0.04);
+    --sui-card-alt:  rgba(255, 255, 255, 0.06);
+    --sui-on-orange: #3a1500;
+  }
+}

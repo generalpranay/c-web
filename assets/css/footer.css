@@ -1,0 +1,69 @@
+/* ==========================================================================
+   footer.css — site footer.
+   ========================================================================== */
+
+.sui-footer {
+  background: var(--sui-bg-3);
+  border-top: 1px solid var(--sui-border);
+}
+@media (prefers-color-scheme: dark) {
+  .sui-footer { background: var(--sui-bg-2); }
+}
+
+.sui-footer__inner {
+  max-width: var(--sui-max-width);
+  margin-inline: auto;
+  padding: 28px var(--sui-margin-d);
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.footer-brand-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.footer-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+.footer-brand-name {
+  font-family: var(--sui-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sui-text);
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+.footer-copy {
+  font-size: 11px;
+  color: var(--sui-muted);
+  line-height: 1.5;
+}
+
+.sui-footer__head {
+  color: var(--sui-muted);
+  margin-bottom: 12px;
+}
+
+.sui-footer__list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.sui-footer__nav .sui-footer__list { gap: 8px; }
+.sui-footer__list a {
+  font-size: 12px;
+  color: var(--sui-muted);
+  transition: color 0.2s ease;
+}
+.sui-footer__list a:hover { color: var(--sui-orange); }
+
+@media (max-width: 768px) {
+  .sui-footer__inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 28px var(--sui-margin-m);
+  }
+}

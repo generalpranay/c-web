@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Sahtu United Incorporated emblem">
+  <defs>
+    <clipPath id="sui-circle"><circle cx="100" cy="100" r="86"/></clipPath>
+  </defs>
+  <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="2" opacity="0.85"/>
+  <circle cx="100" cy="100" r="86" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+  <g clip-path="url(#sui-circle)" stroke="currentColor" fill="none" stroke-width="1.25" opacity="0.55">
+    <path d="M14 74 C 55 60, 70 96, 110 84 S 175 70, 190 92"/>
+    <path d="M14 108 C 52 96, 78 130, 120 116 S 172 104, 190 124"/>
+    <path d="M40 150 C 70 138, 96 160, 130 150"/>
+    <path d="M100 14 L 100 186 M14 100 L 186 100"/>
+  </g>
+  <g clip-path="url(#sui-circle)" fill="currentColor" opacity="0.9">
+    <path d="M100 60 l 10 26 27 2 -21 17 7 26 -23 -15 -23 15 7 -26 -21 -17 27 -2 z"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M100 100 m -30 0 a 30 30 0 1 0 60 0 a 30 30 0 1 0 -60 0" opacity="0.0"/>
+  </g>
+  <text x="100" y="176" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="2" fill="currentColor" opacity="0.75">SAHTU UNITED</text>
+</svg>

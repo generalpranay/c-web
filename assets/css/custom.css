@@ -1,0 +1,173 @@
+/* ==========================================================================
+   custom.css — theme tokens + small overrides Tailwind CDN can't do inline.
+
+   M3 color tokens are exposed as RGB-channel CSS variables and consumed by the
+   Tailwind config (rgb(var(--m3-*) / <alpha-value>)). They flip automatically
+   with prefers-color-scheme, so the whole site is theme-aware (light + dark)
+   without dark: variants on every element.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── Light theme (default) ── */
+  --m3-on-secondary-container: 112 53 0;
+  --m3-surface-tint: 86 94 116;
+  --m3-on-secondary: 255 255 255;
+  --m3-on-surface-variant: 60 61 68;      /* slightly darker for stronger body contrast */
+  --m3-secondary-fixed-dim: 255 183 134;
+  --m3-on-surface: 13 28 46;
+  --m3-on-secondary-fixed: 49 19 0;
+  --m3-secondary-fixed: 255 220 198;
+  --m3-on-error: 255 255 255;
+  --m3-surface-bright: 248 249 255;
+  --m3-on-tertiary: 255 255 255;
+  --m3-secondary: 149 74 5;
+  --m3-on-tertiary-fixed: 28 28 25;
+  --m3-primary-fixed-dim: 190 198 224;
+  --m3-primary: 13 28 46;                 /* deep navy-black: headings/text */
+  --m3-secondary-container: 252 156 86;
+  --m3-outline: 118 119 125;
+  --m3-on-primary-fixed-variant: 63 70 92;
+  --m3-tertiary-fixed: 229 226 221;
+  --m3-on-secondary-fixed-variant: 114 54 0;
+  --m3-surface-container-highest: 213 227 252;
+  --m3-primary-container: 19 27 46;
+  --m3-inverse-surface: 35 49 68;
+  --m3-on-primary-container: 124 131 155;
+  --m3-outline-variant: 198 198 205;
+  --m3-tertiary-container: 28 28 25;
+  --m3-inverse-primary: 190 198 224;
+  --m3-inverse-on-surface: 234 241 255;
+  --m3-on-background: 13 28 46;
+  --m3-on-primary: 255 255 255;
+  --m3-error: 186 26 26;
+  --m3-on-primary-fixed: 19 27 46;
+  --m3-surface-container: 230 238 255;
+  --m3-surface-container-low: 239 244 255;
+  --m3-on-tertiary-container: 133 132 128;
+  --m3-error-container: 255 218 214;
+  --m3-tertiary: 13 28 46;
+  --m3-surface-container-lowest: 255 255 255;
+  --m3-on-error-container: 147 0 10;
+  --m3-on-tertiary-fixed-variant: 71 71 67;
+  --m3-surface-variant: 213 227 252;
+  --m3-background: 248 249 255;
+  --m3-surface: 248 249 255;
+  --m3-surface-dim: 204 219 243;
+  --m3-tertiary-fixed-dim: 200 198 194;
+  --m3-surface-container-high: 220 233 255;
+  --m3-primary-fixed: 218 226 253;
+  --m3-on-primary-container-newsletter: 130 133 138;
+  --m3-surface-container-newsletter: 229 238 255;
+  --m3-secondary-newsletter: 147 75 3;
+  --m3-secondary-fixed-dim-newsletter: 255 183 131;
+  --m3-primary-container-newsletter: 26 29 33;
+  --m3-on-primary-newsletter: 255 255 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* ── Dark theme (auto via OS/browser setting) ── */
+    --m3-background: 17 19 24;
+    --m3-surface: 17 19 24;
+    --m3-surface-dim: 17 19 24;
+    --m3-surface-bright: 55 57 62;
+    --m3-surface-container-lowest: 12 14 18;
+    --m3-surface-container-low: 25 28 32;
+    --m3-surface-container: 29 32 36;
+    --m3-surface-container-high: 40 42 47;
+    --m3-surface-container-highest: 51 53 58;
+    --m3-surface-variant: 67 71 78;
+
+    --m3-on-surface: 226 226 233;
+    --m3-on-surface-variant: 197 199 208;
+    --m3-on-background: 226 226 233;
+
+    --m3-outline: 141 145 153;
+    --m3-outline-variant: 67 71 78;
+
+    --m3-primary: 226 226 233;            /* headings/text stay light on dark */
+    --m3-on-primary: 46 48 56;
+    --m3-primary-container: 40 48 65;
+    --m3-on-primary-container: 192 199 220;
+    --m3-primary-fixed: 218 226 253;
+    --m3-primary-fixed-dim: 190 198 224;
+    --m3-on-primary-fixed: 218 226 253;
+    --m3-on-primary-fixed-variant: 190 198 224;
+
+    --m3-secondary: 255 183 134;          /* orange accent brightens for dark */
+    --m3-on-secondary: 80 36 0;
+    --m3-secondary-container: 114 54 0;
+    --m3-on-secondary-container: 255 220 198;
+    --m3-secondary-fixed: 114 54 0;
+
+    --m3-tertiary: 226 226 233;
+    --m3-on-tertiary: 46 48 56;
+    --m3-tertiary-container: 40 42 47;
+
+    --m3-inverse-surface: 226 226 233;
+    --m3-inverse-on-surface: 46 49 53;
+    --m3-inverse-primary: 63 70 92;
+
+    --m3-error: 255 180 171;
+    --m3-on-error: 105 0 5;
+    --m3-error-container: 147 0 10;
+    --m3-on-error-container: 255 218 214;
+
+    /* Newsletter-specific variants */
+    --m3-surface-container-newsletter: 29 32 36;
+    --m3-primary-container-newsletter: 40 48 65;
+    --m3-on-primary-container-newsletter: 192 199 220;
+    --m3-secondary-newsletter: 255 183 131;
+    --m3-on-primary-newsletter: 46 48 56;
+  }
+}
+
+/* Smooth theme transition on the big surfaces */
+body { transition: background-color 0.25s ease, color 0.25s ease; }
+
+/* Sticky footer — always at the very bottom */
+html { height: 100%; }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+.site-main { flex: 1 0 auto; }
+footer, .site-footer { flex-shrink: 0; }
+
+/* Logo image sizing in nav */
+.sui-nav-logo-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: 9999px;
+}
+.sui-nav-logo-img-footer {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: 9999px;
+}
+
+/* Remove default WordPress image borders */
+img { max-width: 100%; height: auto; }
+
+/* WordPress menu active state */
+.current-menu-item > a,
+.current_page_item > a {
+  border-bottom: 2px solid rgb(var(--m3-secondary));
+  padding-bottom: 4px;
+}
+
+/* Smooth image lazy-load */
+img[loading="lazy"] { opacity: 0; transition: opacity 0.3s ease; }
+img[loading="lazy"].loaded { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { img[loading="lazy"] { opacity: 1; } }
+
+/* Material Symbols baseline alignment fix */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+}
