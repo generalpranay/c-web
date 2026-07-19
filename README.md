@@ -15,7 +15,7 @@ Open http://localhost:8090, run the WordPress installer, then:
 1. **Appearance → Themes** → activate **Sahtu Institutional**.
 2. Log in to wp-admin once.
 
-That's it. On activation (or the first wp-admin visit) the theme **provisions itself**: it creates the Home, About Us, Meet Our Team, Newsletter, and Contact Us pages with the correct slugs and templates, sets Home as the static front page, creates the `communiques` / `newsletter` / `governance-news` post categories, and flushes permalinks. Every page of the site works immediately — no manual page creation needed.
+That's it. On activation (or the first wp-admin visit) the theme **provisions itself**: it creates the Home, About Us, Meet Our Team, Newsletter, and Contact Us pages with the correct slugs and templates, sets Home as the static front page, creates the `communiques` / `newsletter` / `governance-news` post categories, and switches the site to pretty (`/%postname%/`) permalinks so `/about`-style URLs resolve. Every page of the site works immediately — no manual page creation needed.
 
 > Already have the theme active and just pulled new changes? Load any wp-admin screen once and the provisioning runs automatically. It never overwrites existing pages or categories.
 

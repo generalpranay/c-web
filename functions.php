@@ -232,7 +232,9 @@ add_filter( 'script_loader_tag', 'sui_defer_scripts', 10, 2 );
  * Existing pages/terms are never overwritten.
  */
 function sui_provision_site_content() {
-    if ( get_option( 'sui_content_provisioned' ) ) {
+    // Versioned guard: bumping the target below re-runs provisioning once on
+    // sites provisioned by an older theme version (every step is idempotent).
+    if ( (int) get_option( 'sui_content_provisioned' ) >= 2 ) {
         return;
     }
 
@@ -275,6 +277,14 @@ function sui_provision_site_content() {
         }
     }
 
+    // Fresh WordPress installs default to "Plain" permalinks, under which the
+    // pretty URLs the theme links to (/about, /meet-our-team, …) all 404.
+    // Switch to postname permalinks so every page resolves out of the box.
+    if ( ! get_option( 'permalink_structure' ) ) {
+        global $wp_rewrite;
+        $wp_rewrite->set_permalink_structure( '/%postname%/' );
+    }
+
     // Make CPT permalinks (/team-member/...) resolve without a manual
     // Settings → Permalinks save.
     if ( ! post_type_exists( 'sui_team_member' ) ) {
@@ -282,7 +292,7 @@ function sui_provision_site_content() {
     }
     flush_rewrite_rules();
 
-    update_option( 'sui_content_provisioned', 1 );
+    update_option( 'sui_content_provisioned', 2 );
 }
 // after_switch_theme covers fresh activations; admin_init covers clones where
 // the theme is already active (the option guard makes the repeat call a no-op).

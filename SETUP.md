@@ -12,8 +12,8 @@ WordPress Admin → **Appearance → Themes** → activate **Sahtu Institutional
 **On activation (or the first wp-admin visit) the theme provisions itself:**
 it creates the Home / About Us / Meet Our Team / Newsletter / Contact Us pages
 with the right slugs and templates, sets Home as the static front page, creates
-the `communiques`, `newsletter`, and `governance-news` categories, and flushes
-permalinks. A fresh clone of this repo therefore works end-to-end after simply
+the `communiques`, `newsletter`, and `governance-news` categories, and switches
+the site to pretty (`/%postname%/`) permalinks so `/about`-style URLs resolve. A fresh clone of this repo therefore works end-to-end after simply
 activating the theme and loading wp-admin once — steps 5 and 7 below only
 document what gets created and are needed manually only if you delete those
 pages/categories.
