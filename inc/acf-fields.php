@@ -28,11 +28,11 @@ function sui_register_acf_field_groups() {
             array( 'key' => 'f_hero_title', 'label' => 'Hero Title', 'name' => 'hero_title', 'type' => 'text', 'default_value' => 'Stewards of Our Shared Legacy.' ),
             array( 'key' => 'f_hero_subtext', 'label' => 'Hero Subtext', 'name' => 'hero_subtext', 'type' => 'textarea', 'rows' => 3, 'default_value' => 'A constitutionally mandated body committed to the disciplined stewardship of regional heritage, resources, and prosperity.' ),
             array( 'key' => 'f_hero_image', 'label' => 'Hero Image', 'name' => 'hero_image', 'type' => 'image', 'return_format' => 'array' ),
-            array( 'key' => 'f_hero_b1_label', 'label' => 'Button 1 Label', 'name' => 'hero_btn_1_label', 'type' => 'text', 'default_value' => 'Partner with Us' ),
-            array( 'key' => 'f_hero_b1_link', 'label' => 'Button 1 Link', 'name' => 'hero_btn_1_link', 'type' => 'url', 'default_value' => '/contact' ),
-            array( 'key' => 'f_hero_b2_label', 'label' => 'Button 2 Label', 'name' => 'hero_btn_2_label', 'type' => 'text', 'default_value' => 'Read Annual Report' ),
-            array( 'key' => 'f_hero_b2_link', 'label' => 'Button 2 Link', 'name' => 'hero_btn_2_link', 'type' => 'url', 'default_value' => '#' ),
-            array( 'key' => 'f_bento_link', 'label' => 'Bento Section Link', 'name' => 'bento_section_link', 'type' => 'url', 'default_value' => '#' ),
+            array( 'key' => 'f_hero_b1_label', 'label' => 'Button 1 Label', 'name' => 'hero_btn1_label', 'type' => 'text', 'default_value' => 'Partner with Us' ),
+            array( 'key' => 'f_hero_b1_link', 'label' => 'Button 1 Link', 'name' => 'hero_btn1_link', 'type' => 'url', 'default_value' => '/contact' ),
+            array( 'key' => 'f_hero_b2_label', 'label' => 'Button 2 Label', 'name' => 'hero_btn2_label', 'type' => 'text', 'default_value' => 'Read Annual Report' ),
+            array( 'key' => 'f_hero_b2_link', 'label' => 'Button 2 Link', 'name' => 'hero_btn2_link', 'type' => 'url', 'default_value' => '#' ),
+            array( 'key' => 'f_bento_community_img', 'label' => 'Community Card Image', 'name' => 'bento_community_image', 'type' => 'image', 'return_format' => 'array' ),
         ),
         'location' => array(
             array( array( 'param' => 'page_type', 'operator' => '==', 'value' => 'front_page' ) ),
@@ -126,6 +126,8 @@ function sui_register_acf_field_groups() {
         'fields'   => array(
             array( 'key' => 'f_boardroom_photo', 'label' => 'Boardroom Photo', 'name' => 'boardroom_photo', 'type' => 'image', 'return_format' => 'array' ),
             array( 'key' => 'f_boardroom_quote', 'label' => 'Boardroom Quote', 'name' => 'boardroom_quote', 'type' => 'textarea', 'rows' => 3, 'default_value' => 'Our fiduciary duty is not merely to preserve capital, but to compound the trust placed in us by every community we serve.' ),
+            array( 'key' => 'f_boardroom_attr', 'label' => 'Boardroom Attribution', 'name' => 'boardroom_attribution', 'type' => 'text', 'default_value' => 'The Executive Committee' ),
+            array( 'key' => 'f_brand_tagline', 'label' => 'Brand Tagline', 'name' => 'brand_tagline', 'type' => 'text', 'default_value' => 'Committed to transparent governance and sustainable enterprise since 1984.' ),
             array(
                 'key' => 'f_archived_reports', 'label' => 'Archived Reports', 'name' => 'archived_reports', 'type' => 'repeater',
                 'button_label' => 'Add Report', 'layout' => 'table',

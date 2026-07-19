@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'SUI_VERSION', '1.0.0' );
+define( 'SUI_VERSION', '1.0.1' );
 
 /* A) Theme support --------------------------------------------------------- */
 function sui_setup() {
@@ -87,13 +87,16 @@ function sui_enqueue_assets() {
     // are fully Tailwind and do not depend on these files.
     wp_enqueue_style( 'sui-tokens', $dir . '/assets/css/tokens.css', array(), $ver );
     wp_enqueue_style( 'sui-base',   $dir . '/assets/css/base.css',   array( 'sui-tokens' ), $ver );
-    if ( is_page_template( 'page-about.php' ) ) {
+    // Match both the assigned template and the slug: WordPress auto-selects
+    // page-{slug}.php for a matching slug without setting the template meta,
+    // and is_page_template() is false in that case.
+    if ( is_page_template( 'page-about.php' ) || is_page( 'about' ) ) {
         wp_enqueue_style( 'sui-about', $dir . '/assets/css/about.css', array( 'sui-base' ), $ver );
     }
-    if ( is_page_template( 'page-team.php' ) || is_singular( 'sui_team_member' ) ) {
+    if ( is_page_template( 'page-team.php' ) || is_page( 'meet-our-team' ) || is_singular( 'sui_team_member' ) ) {
         wp_enqueue_style( 'sui-team', $dir . '/assets/css/team.css', array( 'sui-base' ), $ver );
     }
-    if ( is_page_template( 'page-contact.php' ) ) {
+    if ( is_page_template( 'page-contact.php' ) || is_page( 'contact' ) ) {
         wp_enqueue_style( 'sui-contact', $dir . '/assets/css/contact.css', array( 'sui-base' ), $ver );
     }
 }
@@ -214,12 +217,94 @@ tailwind.config = {
 }
 
 function sui_defer_scripts( $tag, $handle ) {
-    if ( in_array( $handle, array( 'sui-nav-js', 'sui-main-js' ), true ) ) {
+    if ( in_array( $handle, array( 'sui-nav', 'sui-main' ), true ) ) {
         return str_replace( ' src', ' defer src', $tag );
     }
     return $tag;
 }
 add_filter( 'script_loader_tag', 'sui_defer_scripts', 10, 2 );
+
+/* C) One-time site provisioning -------------------------------------------- */
+/**
+ * Create the pages, front-page assignment, and post categories the templates
+ * expect. Runs once (guarded by an option) so a fresh clone of the repo works
+ * after simply activating the theme — no manual page creation needed.
+ * Existing pages/terms are never overwritten.
+ */
+function sui_provision_site_content() {
+    if ( get_option( 'sui_content_provisioned' ) ) {
+        return;
+    }
+
+    $pages = array(
+        'home'          => array( 'title' => 'Home',          'template' => '' ),
+        'about'         => array( 'title' => 'About Us',      'template' => 'page-about.php' ),
+        'meet-our-team' => array( 'title' => 'Meet Our Team', 'template' => 'page-team.php' ),
+        'newsletter'    => array( 'title' => 'Newsletter',    'template' => 'page-newsletter.php' ),
+        'contact'       => array( 'title' => 'Contact Us',    'template' => 'page-contact.php' ),
+    );
+
+    foreach ( $pages as $slug => $p ) {
+        $page = get_page_by_path( $slug );
+        $id   = $page ? $page->ID : wp_insert_post( array(
+            'post_type'   => 'page',
+            'post_status' => 'publish',
+            'post_title'  => $p['title'],
+            'post_name'   => $slug,
+        ) );
+        if ( ! $id || is_wp_error( $id ) ) {
+            continue;
+        }
+        if ( $p['template'] ) {
+            update_post_meta( $id, '_wp_page_template', $p['template'] );
+        }
+        if ( 'home' === $slug ) {
+            update_option( 'show_on_front', 'page' );
+            update_option( 'page_on_front', (int) $id );
+        }
+    }
+
+    $categories = array(
+        'communiques'     => 'Communiqués',
+        'newsletter'      => 'Newsletter',
+        'governance-news' => 'Governance News',
+    );
+    foreach ( $categories as $slug => $name ) {
+        if ( ! term_exists( $slug, 'category' ) ) {
+            wp_insert_term( $name, 'category', array( 'slug' => $slug ) );
+        }
+    }
+
+    // Make CPT permalinks (/team-member/...) resolve without a manual
+    // Settings → Permalinks save.
+    if ( ! post_type_exists( 'sui_team_member' ) ) {
+        sui_register_team_member_cpt();
+    }
+    flush_rewrite_rules();
+
+    update_option( 'sui_content_provisioned', 1 );
+}
+// after_switch_theme covers fresh activations; admin_init covers clones where
+// the theme is already active (the option guard makes the repeat call a no-op).
+add_action( 'after_switch_theme', 'sui_provision_site_content' );
+add_action( 'admin_init', 'sui_provision_site_content' );
+
+/**
+ * Permalink for a page by slug, with a graceful fallback when the page does
+ * not exist yet (get_permalink( null ) would otherwise link to the current
+ * post — a subtly wrong URL).
+ *
+ * @param string $slug     Page path slug.
+ * @param string $fallback URL returned when the page is missing; defaults to
+ *                         the pretty-permalink guess for that slug.
+ */
+function sui_page_url( $slug, $fallback = '' ) {
+    $page = get_page_by_path( $slug );
+    if ( $page && 'publish' === $page->post_status ) {
+        return get_permalink( $page );
+    }
+    return $fallback ? $fallback : home_url( '/' . $slug . '/' );
+}
 
 /* D) Custom Post Type: sui_team_member ------------------------------------- */
 function sui_register_team_member_cpt() {

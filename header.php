@@ -6,7 +6,7 @@
  */
 ?>
 <!DOCTYPE html>
-<html <?php language_attributes(); ?> class="light">
+<html <?php language_attributes(); ?>>
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -62,7 +62,7 @@
 
     <!-- CTA + mobile hamburger -->
     <div class="flex items-center gap-4">
-      <a href="<?php echo esc_url( get_permalink( get_page_by_path( 'contact' ) ) ); ?>"
+      <a href="<?php echo esc_url( sui_page_url( 'contact' ) ); ?>"
          class="hidden lg:flex px-6 py-3 bg-secondary text-on-secondary rounded font-label-md text-label-md hover:bg-on-secondary-container transition-colors items-center gap-2">
         Contact Us
         <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
@@ -97,7 +97,7 @@
         }
       }
       ?>
-      <a href="<?php echo esc_url( get_permalink( get_page_by_path( 'contact' ) ) ); ?>"
+      <a href="<?php echo esc_url( sui_page_url( 'contact' ) ); ?>"
          class="mt-3 px-6 py-3 bg-secondary text-on-secondary rounded font-label-md text-label-md text-center">
         Contact Us
       </a>

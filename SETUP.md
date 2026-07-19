@@ -9,6 +9,15 @@ WordPress Admin → **Appearance → Themes** → activate **Sahtu Institutional
 > This theme is mounted at `wp-content/themes/sahtu-institutional` (see
 > `docker-compose.yml`). Run `docker compose up -d` and open http://localhost:8090.
 
+**On activation (or the first wp-admin visit) the theme provisions itself:**
+it creates the Home / About Us / Meet Our Team / Newsletter / Contact Us pages
+with the right slugs and templates, sets Home as the static front page, creates
+the `communiques`, `newsletter`, and `governance-news` categories, and flushes
+permalinks. A fresh clone of this repo therefore works end-to-end after simply
+activating the theme and loading wp-admin once — steps 5 and 7 below only
+document what gets created and are needed manually only if you delete those
+pages/categories.
+
 ## 2. Install required plugins
 - **Advanced Custom Fields** (Free is enough for most fields; PRO adds the
   Options Page + repeaters. Without ACF the theme still renders with sensible
@@ -64,5 +73,4 @@ No toggle — the theme follows the OS/browser setting. Test in Chrome DevTools 
 ## File map
 - `assets/css/tokens.css` — all design tokens (light + dark).
 - `assets/css/*.css` — base + per-surface styles (loaded only where needed).
-- `template-parts/` — home sections + reusable team/board cards.
 - `inc/acf-fields.php` — programmatic ACF field groups.

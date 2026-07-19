@@ -177,7 +177,7 @@ $board_count = (int) $board->post_count;
       <h2 class="font-headline-lg text-headline-lg text-on-primary dark:text-on-surface mb-2">Partner with a governed institution.</h2>
       <p class="font-body-md text-body-md text-on-primary-fixed-variant dark:text-on-surface-variant max-w-xl">Our leadership welcomes inquiries from communities, partners, and prospective board candidates.</p>
     </div>
-    <a href="<?php echo esc_url( get_permalink( get_page_by_path( 'contact' ) ) ); ?>"
+    <a href="<?php echo esc_url( sui_page_url( 'contact' ) ); ?>"
        class="shrink-0 px-8 py-4 bg-secondary text-on-secondary rounded font-label-md text-label-md hover:bg-on-secondary-container transition-colors inline-flex items-center gap-2 w-max">
       Contact Our Office
       <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>

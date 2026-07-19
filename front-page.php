@@ -18,23 +18,23 @@ get_header();
       <div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container border border-outline-variant rounded-full w-max">
         <span class="w-2 h-2 rounded-full bg-secondary"></span>
         <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-xs">
-          <?php echo esc_html( sui_get_field( 'hero_badge_text', 'option', 'Annual Report 2024 Available' ) ); ?>
+          <?php echo esc_html( sui_get_field( 'hero_badge_text', false, 'Annual Report 2024 Available' ) ); ?>
         </span>
       </div>
       <h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary max-w-2xl leading-tight">
-        <?php echo esc_html( sui_get_field( 'hero_title', 'option', 'Stewards of Our Shared Legacy.' ) ); ?>
+        <?php echo esc_html( sui_get_field( 'hero_title', false, 'Stewards of Our Shared Legacy.' ) ); ?>
       </h1>
       <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
-        <?php echo esc_html( sui_get_field( 'hero_subtext', 'option', 'Advancing institutional governance and driving sustainable community prosperity through disciplined economic stewardship and uncompromising integrity.' ) ); ?>
+        <?php echo esc_html( sui_get_field( 'hero_subtext', false, 'Advancing institutional governance and driving sustainable community prosperity through disciplined economic stewardship and uncompromising integrity.' ) ); ?>
       </p>
       <div class="flex flex-col sm:flex-row gap-4 pt-4">
-        <a href="<?php echo esc_url( sui_get_field( 'hero_btn1_link', 'option', '#' ) ); ?>"
+        <a href="<?php echo esc_url( sui_get_field( 'hero_btn1_link', false, sui_page_url( 'contact' ) ) ); ?>"
            class="px-8 py-4 bg-secondary text-on-secondary rounded font-label-md text-label-md hover:bg-on-secondary-container transition-colors text-center">
-          <?php echo esc_html( sui_get_field( 'hero_btn1_label', 'option', 'Partner with Us' ) ); ?>
+          <?php echo esc_html( sui_get_field( 'hero_btn1_label', false, 'Partner with Us' ) ); ?>
         </a>
-        <a href="<?php echo esc_url( sui_get_field( 'hero_btn2_link', 'option', '#' ) ); ?>"
+        <a href="<?php echo esc_url( sui_get_field( 'hero_btn2_link', false, sui_page_url( 'newsletter' ) ) ); ?>"
            class="px-8 py-4 bg-transparent text-primary border border-primary rounded font-label-md text-label-md hover:bg-surface-container-highest transition-colors text-center">
-          <?php echo esc_html( sui_get_field( 'hero_btn2_label', 'option', 'Read the Annual Report' ) ); ?>
+          <?php echo esc_html( sui_get_field( 'hero_btn2_label', false, 'Read the Annual Report' ) ); ?>
         </a>
       </div>
     </div>
@@ -42,7 +42,7 @@ get_header();
     <!-- Right: Logo -->
     <div class="lg:col-span-6 relative mt-12 lg:mt-0 flex items-center justify-center lg:justify-end">
       <?php
-      $hero_img = sui_get_field( 'hero_image', 'option' );
+      $hero_img = sui_get_field( 'hero_image', false );
       if ( $hero_img ) {
         $src = is_array( $hero_img ) ? $hero_img['url'] : $hero_img;
         $alt = is_array( $hero_img ) ? $hero_img['alt'] : 'Sahtu United Incorporated';
@@ -117,7 +117,7 @@ get_header();
       <div class="md:col-span-2 relative bg-primary dark:bg-surface-container-lowest text-on-primary dark:text-on-surface p-8 md:p-12 overflow-hidden border border-primary dark:border-outline-variant group cursor-pointer">
         <div class="absolute inset-0 z-0">
           <?php
-          $community_img = sui_get_field( 'bento_community_image', 'option' );
+          $community_img = sui_get_field( 'bento_community_image', false );
           $community_src = $community_img
             ? ( is_array( $community_img ) ? $community_img['url'] : $community_img )
             : 'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80';

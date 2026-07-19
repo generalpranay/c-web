@@ -29,12 +29,12 @@
     <!-- Footer nav links — 2 columns -->
     <div class="md:col-span-2 grid grid-cols-2 gap-8 md:ml-auto">
       <div class="flex flex-col gap-3">
-        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary hover:underline decoration-secondary underline-offset-4 transition-all duration-200 ease-in-out" href="<?php echo esc_url( get_permalink( get_page_by_path( 'governance' ) ) ); ?>">Regional Governance</a>
-        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary hover:underline decoration-secondary underline-offset-4 transition-all duration-200 ease-in-out" href="<?php echo esc_url( get_permalink( get_page_by_path( 'contact' ) ) ); ?>">Contact Us</a>
+        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary hover:underline decoration-secondary underline-offset-4 transition-all duration-200 ease-in-out" href="<?php echo esc_url( sui_page_url( 'newsletter' ) ); ?>">Regional Governance</a>
+        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary hover:underline decoration-secondary underline-offset-4 transition-all duration-200 ease-in-out" href="<?php echo esc_url( sui_page_url( 'contact' ) ); ?>">Contact Us</a>
       </div>
       <div class="flex flex-col gap-3">
-        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary hover:underline decoration-secondary underline-offset-4 transition-all duration-200 ease-in-out" href="<?php echo esc_url( get_permalink( get_page_by_path( 'privacy-policy' ) ) ); ?>">Privacy Policy</a>
-        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary hover:underline decoration-secondary underline-offset-4 transition-all duration-200 ease-in-out" href="<?php echo esc_url( get_permalink( get_page_by_path( 'terms-of-service' ) ) ); ?>">Terms of Service</a>
+        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary hover:underline decoration-secondary underline-offset-4 transition-all duration-200 ease-in-out" href="<?php echo esc_url( get_privacy_policy_url() ?: '#' ); ?>">Privacy Policy</a>
+        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary hover:underline decoration-secondary underline-offset-4 transition-all duration-200 ease-in-out" href="<?php echo esc_url( sui_page_url( 'terms-of-service', '#' ) ); ?>">Terms of Service</a>
         <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary hover:underline decoration-secondary underline-offset-4 transition-all duration-200 ease-in-out" href="#">Accessibility</a>
       </div>
     </div>
