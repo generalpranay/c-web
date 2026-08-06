@@ -18,23 +18,23 @@ get_header();
       <div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container border border-outline-variant rounded-full w-max">
         <span class="w-2 h-2 rounded-full bg-secondary"></span>
         <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-xs">
-          <?php echo esc_html( sui_get_field( 'hero_badge_text', false, 'Annual Report 2024 Available' ) ); ?>
+          <?php echo esc_html( sui_get_field( 'hero_badge_text', false, 'Norman Wells, Northwest Territories' ) ); ?>
         </span>
       </div>
       <h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary max-w-2xl leading-tight">
-        <?php echo esc_html( sui_get_field( 'hero_title', false, 'Stewards of Our Shared Legacy.' ) ); ?>
+        <?php echo esc_html( sui_get_field( 'hero_title', false, 'Sahtu-owned. Built for work in the Sahtu.' ) ); ?>
       </h1>
       <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
-        <?php echo esc_html( sui_get_field( 'hero_subtext', false, 'Advancing institutional governance and driving sustainable community prosperity through disciplined economic stewardship and uncompromising integrity.' ) ); ?>
+        <?php echo esc_html( sui_get_field( 'hero_subtext', false, 'Sahtu United Incorporated is owned by four beneficiary corporations of the Sahtu Dene and Metis Comprehensive Land Claim Agreement. We form joint ventures to bid on and carry out operations, reclamation, closure and remediation work in the Proven Area.' ) ); ?>
       </p>
       <div class="flex flex-col sm:flex-row gap-4 pt-4">
         <a href="<?php echo esc_url( sui_get_field( 'hero_btn1_link', false, sui_page_url( 'contact' ) ) ); ?>"
            class="px-8 py-4 bg-secondary text-on-secondary rounded font-label-md text-label-md hover:bg-on-secondary-container transition-colors text-center">
           <?php echo esc_html( sui_get_field( 'hero_btn1_label', false, 'Partner with Us' ) ); ?>
         </a>
-        <a href="<?php echo esc_url( sui_get_field( 'hero_btn2_link', false, sui_page_url( 'newsletter' ) ) ); ?>"
+        <a href="<?php echo esc_url( sui_get_field( 'hero_btn2_link', false, sui_page_url( 'about' ) ) ); ?>"
            class="px-8 py-4 bg-transparent text-primary border border-primary rounded font-label-md text-label-md hover:bg-surface-container-highest transition-colors text-center">
-          <?php echo esc_html( sui_get_field( 'hero_btn2_label', false, 'Read the Annual Report' ) ); ?>
+          <?php echo esc_html( sui_get_field( 'hero_btn2_label', false, 'About Our Ownership' ) ); ?>
         </a>
       </div>
     </div>
@@ -65,13 +65,13 @@ get_header();
   <div class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop">
     <div class="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8 border-b border-outline-variant pb-8">
       <div class="max-w-2xl">
-        <h2 class="font-headline-lg text-headline-lg text-primary mb-4">Institutional Excellence</h2>
-        <p class="font-body-lg text-body-lg text-on-surface-variant">A foundational commitment to transparency, rigorous oversight, and sustainable economic growth for the region.</p>
+        <h2 class="font-headline-lg text-headline-lg text-primary mb-4">How We Work</h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant">Sahtu-owned, partnership-delivered. Our structure puts regional ownership behind every contract we take on.</p>
       </div>
-      <button class="group flex items-center gap-2 font-label-md text-label-md text-secondary hover:text-primary transition-colors">
-        View Governance Framework
+      <a href="<?php echo esc_url( sui_page_url( 'about' ) ); ?>" class="group flex items-center gap-2 font-label-md text-label-md text-secondary hover:text-primary transition-colors w-max">
+        About Sahtu United
         <span class="material-symbols-outlined transition-transform group-hover:translate-x-1" aria-hidden="true">arrow_right_alt</span>
-      </button>
+      </a>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
 
@@ -81,10 +81,10 @@ get_header();
           <span class="material-symbols-outlined text-[120px]" aria-hidden="true">gavel</span>
         </div>
         <div class="relative z-10 flex flex-col h-full justify-between min-h-[240px]">
-          <span class="font-label-md text-label-md text-secondary uppercase tracking-widest mb-8 block">01 / Oversight</span>
+          <span class="font-label-md text-label-md text-secondary uppercase tracking-widest mb-8 block">01 / Ownership</span>
           <div>
-            <h3 class="font-headline-md text-headline-md text-primary mb-4">Uncompromising Governance</h3>
-            <p class="font-body-md text-body-md text-on-surface-variant max-w-md">Our structural integrity is maintained through multi-tiered oversight committees, independent auditing, and strict adherence to constitutional mandates.</p>
+            <h3 class="font-headline-md text-headline-md text-primary mb-4">Owned by four beneficiary corporations</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-md">Techiq Ltd., Fort Good Hope Metis Development Corporation, Mackay Range Development Corporation and Fort Norman Metis Development Corporation together represent roughly 60% of the beneficiaries in the region. Each appoints one director to our Board.</p>
           </div>
         </div>
       </div>
@@ -92,11 +92,11 @@ get_header();
       <!-- Card 2: Economy -->
       <div class="md:col-span-1 bg-surface-container-low border border-outline-variant p-8 hover:bg-surface-container transition-colors group cursor-pointer">
         <div class="flex flex-col h-full justify-between min-h-[240px]">
-          <span class="font-label-md text-label-md text-secondary uppercase tracking-widest mb-8 block">02 / Economy</span>
+          <span class="font-label-md text-label-md text-secondary uppercase tracking-widest mb-8 block">02 / Partnerships</span>
           <div>
             <span class="material-symbols-outlined text-primary text-4xl mb-6" aria-hidden="true">trending_up</span>
-            <h3 class="font-headline-md text-headline-md text-primary mb-2">Economic Stewardship</h3>
-            <p class="font-body-md text-body-md text-on-surface-variant">Strategic capital allocation designed to maximize long-term regional yield.</p>
+            <h3 class="font-headline-md text-headline-md text-primary mb-2">Joint Ventures</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">Three active agreements &mdash; with Parsons, Waterline and Northridge Contracting &mdash; pairing regional ownership with proven contracting capacity.</p>
           </div>
         </div>
       </div>
@@ -104,11 +104,11 @@ get_header();
       <!-- Card 3: Legacy -->
       <div class="md:col-span-1 bg-surface-container-low border border-outline-variant p-8 hover:bg-surface-container transition-colors group cursor-pointer">
         <div class="flex flex-col h-full justify-between min-h-[240px]">
-          <span class="font-label-md text-label-md text-secondary uppercase tracking-widest mb-8 block">03 / Legacy</span>
+          <span class="font-label-md text-label-md text-secondary uppercase tracking-widest mb-8 block">03 / Scope</span>
           <div>
             <span class="material-symbols-outlined text-primary text-4xl mb-6" aria-hidden="true">spa</span>
-            <h3 class="font-headline-md text-headline-md text-primary mb-2">Land Stewardship</h3>
-            <p class="font-body-md text-body-md text-on-surface-variant">Preserving ecological integrity while enabling responsible resource development.</p>
+            <h3 class="font-headline-md text-headline-md text-primary mb-2">Reclamation &amp; Remediation</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">Ongoing operations, progressive reclamation, closure and remediation arising from Imperial Oil Resources N.W.T. activity in the Proven Area.</p>
           </div>
         </div>
       </div>
@@ -117,25 +117,38 @@ get_header();
       <div class="md:col-span-2 relative bg-primary dark:bg-surface-container-lowest text-on-primary dark:text-on-surface p-8 md:p-12 overflow-hidden border border-primary dark:border-outline-variant group cursor-pointer">
         <div class="absolute inset-0 z-0">
           <?php
+          // Resolution order: ACF field -> a real photograph dropped into the
+          // theme at assets/images/sahtu-region.{jpg,webp} -> remote stand-in.
           $community_img = sui_get_field( 'bento_community_image', false );
-          $community_src = $community_img
-            ? ( is_array( $community_img ) ? $community_img['url'] : $community_img )
-            : 'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80';
+          $community_src = '';
+          if ( $community_img ) {
+            $community_src = is_array( $community_img ) ? $community_img['url'] : $community_img;
+          } else {
+            foreach ( array( 'sahtu-region.webp', 'sahtu-region.jpg' ) as $candidate ) {
+              if ( file_exists( get_template_directory() . '/assets/images/' . $candidate ) ) {
+                $community_src = get_template_directory_uri() . '/assets/images/' . $candidate;
+                break;
+              }
+            }
+          }
+          if ( ! $community_src ) {
+            $community_src = 'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80';
+          }
           ?>
           <img class="w-full h-full object-cover opacity-30 mix-blend-luminosity"
                src="<?php echo esc_url( $community_src ); ?>"
-               alt="Community infrastructure — northern institutional headquarters"
+               alt="The Sahtu region, Northwest Territories"
                loading="lazy">
-          <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/85 to-primary/40 dark:from-surface-container-lowest dark:via-surface-container-lowest/85 dark:to-surface-container-lowest/40"></div>
         </div>
         <div class="relative z-10 flex flex-col h-full justify-between min-h-[240px]">
-          <span class="font-label-md text-label-md text-secondary-fixed dark:text-secondary uppercase tracking-widest mb-8 block">04 / Future</span>
+          <span class="font-label-md text-label-md text-secondary-fixed dark:text-secondary uppercase tracking-widest mb-8 block">04 / Region</span>
           <div>
-            <h3 class="font-headline-md text-headline-md text-on-primary dark:text-on-surface mb-4">Community Prosperity</h3>
-            <p class="font-body-md text-body-md text-on-primary-fixed-variant dark:text-on-surface-variant max-w-md mb-6">Reinvesting capital yields directly into community infrastructure, education grants, and local enterprise incubation programs.</p>
-            <button class="font-label-md text-label-md text-on-primary dark:text-on-surface border-b border-on-primary dark:border-on-surface pb-1 hover:text-secondary-fixed hover:border-secondary-fixed transition-colors">
-              Read Case Studies
-            </button>
+            <h3 class="font-headline-md text-headline-md text-on-primary dark:text-on-surface mb-4">The Sahtu Settlement Lands</h3>
+            <p class="font-body-md text-body-md text-primary-fixed-dim dark:text-on-surface-variant max-w-md mb-6">The 1993 Sahtu Dene and Metis Comprehensive Land Claim Agreement provides title to 41,437 square kilometres in the Northwest Territories, including 1,813 square kilometres of subsurface rights.</p>
+            <a href="<?php echo esc_url( sui_page_url( 'about' ) ); ?>" class="font-label-md text-label-md text-on-primary dark:text-on-surface border-b border-on-primary dark:border-on-surface pb-1 hover:text-secondary-fixed hover:border-secondary-fixed transition-colors inline-block w-max">
+              Read Our Background
+            </a>
           </div>
         </div>
       </div>
@@ -150,10 +163,10 @@ get_header();
     <div class="grid grid-cols-1 lg:grid-cols-4 gap-12 lg:gap-gutter divide-y lg:divide-y-0 lg:divide-x divide-outline-variant">
       <?php
       $stats = array(
-        array( 'number' => '40+',   'label' => 'Years of Heritage', 'desc' => 'Continuous stewardship since incorporation, maintaining stability through market cycles.' ),
-        array( 'number' => '$120M', 'label' => 'Assets Managed',    'desc' => 'Diversified portfolio across real estate, resource development, and public equities.' ),
-        array( 'number' => '5',     'label' => 'Districts Served',  'desc' => 'Comprehensive representation and localized investment strategies across the region.' ),
-        array( 'number' => '100%',  'label' => 'Compliance',        'desc' => 'Flawless record of regulatory adherence and transparent financial reporting.' ),
+        array( 'number' => '2018',  'label' => 'Incorporated',      'desc' => 'Registered in January 2018 as 507244 N.W.T. Inc.; renamed Sahtu United Incorporated in September 2023.' ),
+        array( 'number' => '4',      'label' => 'Owner Corporations','desc' => 'Four of the seven beneficiary corporations of the Sahtu land claim hold Sahtu United as partners.' ),
+        array( 'number' => '~60%',   'label' => 'Beneficiaries',     'desc' => 'Share of beneficiaries in the region represented through our four shareholder corporations.' ),
+        array( 'number' => '3',      'label' => 'Joint Ventures',    'desc' => 'Active agreements with Parsons Inc., Waterline and Northridge Contracting Ltd.' ),
       );
       // Override with ACF options when available.
       for ( $i = 0; $i < 4; $i++ ) {

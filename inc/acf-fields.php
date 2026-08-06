@@ -142,6 +142,19 @@ function sui_register_acf_field_groups() {
         ),
     ) );
 
+    /* 5b) Newsletter Page — Newsletter template --------------------------- */
+    acf_add_local_field_group( array(
+        'key'      => 'group_sui_newsletter_page',
+        'title'    => 'Newsletter Page',
+        'fields'   => array(
+            array( 'key' => 'f_nl_title', 'label' => 'Page Title', 'name' => 'newsletter_title', 'type' => 'text', 'default_value' => 'The Sahtu Report' ),
+            array( 'key' => 'f_nl_subtitle', 'label' => 'Page Subtitle', 'name' => 'newsletter_subtitle', 'type' => 'textarea', 'rows' => 3, 'default_value' => 'News and updates from Sahtu United Incorporated.' ),
+        ),
+        'location' => array(
+            array( array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-newsletter.php' ) ),
+        ),
+    ) );
+
     /* 6) Contact Page Settings — Contact template ------------------------- */
     acf_add_local_field_group( array(
         'key'      => 'group_sui_contact',

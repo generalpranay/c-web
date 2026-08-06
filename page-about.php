@@ -7,14 +7,14 @@
 
 get_header();
 
-$hero_title = sui_get_field( 'about_hero_title', false, 'A Legacy of Excellence' );
-$hero_text  = sui_get_field( 'about_hero_text', false, 'Sahtu United Incorporated was founded on the principle that enduring institutions are built through disciplined governance, transparent stewardship, and unwavering commitment to the communities they serve.' );
-$logo_img   = sui_get_field( 'about_logo_image', false, '' );
+$hero_title = sui_get_field( 'about_hero_title', false, 'About Sahtu United' );
+$hero_text  = sui_get_field( 'about_hero_text', false, 'Sahtu United Incorporated was registered in January 2018 as 507244 N.W.T. Inc. and renamed Sahtu United Incorporated in September 2023. It is owned by four of the seven beneficiary corporations of the Sahtu Dene and Metis Comprehensive Land Claim Agreement.' );
+// Registered field name is about_logo_image; rendered in the hero below.
 
-$m_title = sui_get_field( 'about_mission_title', false, 'Our Mission' );
-$m_body  = sui_get_field( 'about_mission_body', false, 'To steward regional assets and heritage with uncompromising integrity, generating sustainable prosperity for present and future generations.' );
-$v_title = sui_get_field( 'about_vision_title', false, 'Our Vision' );
-$v_body  = sui_get_field( 'about_vision_body', false, 'A thriving region where responsible resource development, ecological integrity, and community prosperity reinforce one another in perpetuity.' );
+$m_title = sui_get_field( 'about_mission_title', false, 'Our Business' );
+$m_body  = sui_get_field( 'about_mission_body', false, 'To negotiate and participate in joint ventures and other business organizations, with other business entities, to bid on and undertake work arising from activities related to the Ongoing Operations, Progressive Reclamation, Closure and Remediation and other related activities undertaken by Imperial Oil Resources N.W.T. Limited and its successors and assigns as those activities relate to the Proven Area.' );
+$v_title = sui_get_field( 'about_vision_title', false, 'Our Ownership' );
+$v_body  = sui_get_field( 'about_vision_body', false, 'Sahtu United was incorporated by four of the seven beneficiaries as partners in the company, representing approximately 60% of the beneficiaries in the region. Each partner corporation appoints one member to the Board of Directors.' );
 
 $icon_building = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="1"/><polyline points="3 10 12 3 21 10"/><line x1="12" y1="10" x2="12" y2="21"/></svg>';
 $icon_eye      = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -30,7 +30,7 @@ $icon_eye      = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" st
             <div class="about-landscape-img-wrap">
                 <?php
                 echo sui_img(
-                    'about_hero_image',
+                    'about_logo_image',
                     'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=900&q=80',
                     __( 'The Sahtu region — Northwest Territories, Canada', 'sahtu-institutional' ),
                     'about-landscape-img'
@@ -40,6 +40,7 @@ $icon_eye      = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" st
         </div>
     </div>
 </section>
+
 
 <section class="sui-mv">
     <div class="sui-container sui-mv__grid">
@@ -57,11 +58,16 @@ $icon_eye      = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" st
 </section>
 
 <?php
-$default_values = array(
-    array( 'gavel', 'Governance', 'Multi-tiered oversight and independent auditing keep every decision accountable to our constitutional mandate.', 'Framework' ),
-    array( 'leaf', 'Sustainability', 'We measure success in generations, balancing development with the enduring health of the land.', 'Endurance' ),
-    array( 'trend', 'Prosperity', 'Capital yields are reinvested into infrastructure, education, and regional enterprise.', 'Growth' ),
-);
+$jv_icons       = array( 'gavel', 'leaf', 'trend' );
+$default_values = array();
+foreach ( array_values( sui_joint_ventures() ) as $i => $jv ) {
+    $default_values[] = array(
+        $jv_icons[ $i % 3 ],
+        $jv['name'],
+        $jv['partner'],
+        $jv['term'],
+    );
+}
 $icons = array(
     'gavel' => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 13-8.5 8.5a2.12 2.12 0 0 1-3-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/></svg>',
     'leaf'  => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>',
@@ -78,7 +84,7 @@ if ( function_exists( 'have_rows' ) && have_rows( 'core_values' ) ) {
 ?>
 <section class="sui-values">
     <div class="sui-container">
-        <h2 class="sui-values__heading"><?php esc_html_e( 'Core Values', 'sahtu-institutional' ); ?></h2>
+        <h2 class="sui-values__heading"><?php esc_html_e( 'Joint Venture Agreements', 'sahtu-institutional' ); ?></h2>
         <div class="sui-values__grid">
             <?php if ( ! empty( $values ) ) : ?>
                 <?php foreach ( $values as $v ) : ?>
@@ -104,7 +110,7 @@ if ( function_exists( 'have_rows' ) && have_rows( 'core_values' ) ) {
 </section>
 
 <?php
-$hist_title = sui_get_field( 'hist_title', false, 'Historical Precedent' );
+$hist_title = sui_get_field( 'hist_title', false, 'Background' );
 $hist_body  = sui_get_field( 'hist_body', false, '' );
 ?>
 <section class="sui-hist">
@@ -113,9 +119,31 @@ $hist_body  = sui_get_field( 'hist_body', false, '' );
         <?php if ( $hist_body ) : ?>
             <?php echo wp_kses_post( $hist_body ); ?>
         <?php else : ?>
-            <p class="sui-muted"><?php esc_html_e( 'Incorporated under regional charter, Sahtu United was established to consolidate the stewardship of shared lands and resources under a single accountable body. What began as a modest cooperative has matured into a fully governed institution with formal oversight committees and audited financial reporting.', 'sahtu-institutional' ); ?></p>
-            <p class="sui-muted"><?php esc_html_e( 'Across four decades, the institution has weathered economic cycles and regulatory change while never once departing from its founding mandate: to hold what is shared in trust, and to return its yield to the community.', 'sahtu-institutional' ); ?></p>
+            <p class="sui-muted"><?php esc_html_e( 'In 1993 the Sahtu Dene and Metis Comprehensive Land Claim Agreement was signed. The agreement provides title to 41,437 square kilometres of land in the Northwest Territories, including 1,813 square kilometres of subsurface rights within, upon or under those lands. The Sahtu Secretariat Incorporated (SSI) works on behalf of the beneficiaries of that agreement.', 'sahtu-institutional' ); ?></p>
+            <p class="sui-muted"><?php esc_html_e( 'Sahtu United Incorporated was registered in January 2018 as 507244 N.W.T. Inc. and took its current name in September 2023. It was formed by four of the seven beneficiary corporations, which together represent approximately 60% of the beneficiaries in the region.', 'sahtu-institutional' ); ?></p>
         <?php endif; ?>
+    </div>
+</section>
+
+<section class="sui-values">
+    <div class="sui-container">
+        <h2 class="sui-values__heading"><?php esc_html_e( 'Shareholders', 'sahtu-institutional' ); ?></h2>
+        <div class="sui-values__grid">
+            <?php foreach ( sui_shareholders() as $sh ) : ?>
+                <article class="sui-value-card" data-animate>
+                    <h3 class="sui-value-card__title"><?php echo esc_html( $sh['name'] ); ?></h3>
+                    <p class="sui-value-card__body sui-muted">
+                        <?php
+                        printf(
+                            /* translators: %s: name of the owning body. */
+                            esc_html__( 'Owned by %s', 'sahtu-institutional' ),
+                            esc_html( $sh['owner'] )
+                        );
+                        ?>
+                    </p>
+                </article>
+            <?php endforeach; ?>
+        </div>
     </div>
 </section>
 

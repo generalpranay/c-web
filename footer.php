@@ -22,7 +22,7 @@
         Sahtu United
       </span>
       <p class="font-body-md text-body-md text-on-surface dark:text-on-surface-variant mt-2 max-w-xs">
-        Institutional authority and rigorous stewardship for the future.
+        Sahtu-owned. Formed in 2018 by four beneficiary corporations of the Sahtu Dene and Metis Comprehensive Land Claim Agreement.
       </p>
     </div>
 
@@ -34,7 +34,7 @@
       </div>
       <div class="flex flex-col gap-3">
         <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary hover:underline decoration-secondary underline-offset-4 transition-all duration-200 ease-in-out" href="<?php echo esc_url( get_privacy_policy_url() ?: '#' ); ?>">Privacy Policy</a>
-        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary hover:underline decoration-secondary underline-offset-4 transition-all duration-200 ease-in-out" href="<?php echo esc_url( sui_page_url( 'terms-of-service', '#' ) ); ?>">Terms of Service</a>
+        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary hover:underline decoration-secondary underline-offset-4 transition-all duration-200 ease-in-out" href="<?php echo esc_url( sui_page_url( 'terms-of-service', '#' ) ); ?>">Terms of Use</a>
         <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary hover:underline decoration-secondary underline-offset-4 transition-all duration-200 ease-in-out" href="#">Accessibility</a>
       </div>
     </div>

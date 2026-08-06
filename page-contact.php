@@ -7,8 +7,8 @@
 
 get_header();
 
-$title = sui_get_field( 'contact_title', false, 'Get in Touch' );
-$intro = sui_get_field( 'contact_intro', false, 'For partnership inquiries, media requests, or general correspondence, our office welcomes your message.' );
+$title = sui_get_field( 'contact_title', false, 'Contact Our Office' );
+$intro = sui_get_field( 'contact_intro', false, 'For joint venture, contracting, or general enquiries, contact the Sahtu United office in Norman Wells.' );
 
 $icons = array(
     'address' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>',
@@ -17,9 +17,8 @@ $icons = array(
 );
 
 $default_details = array(
-    array( 'address', 'Head Office', '1 Institutional Plaza, Regional District' ),
-    array( 'phone', 'Telephone', '+1 (555) 010-2024' ),
-    array( 'email', 'Correspondence', 'office@sahtu.example.com' ),
+    array( 'address', 'Mailing Address', 'P.O. Box 99, Norman Wells, NT  X0E 0V0' ),
+    array( 'address', 'Street Address', '5 Junkers Road, Norman Wells, NT' ),
 );
 ?>
 <div class="sui-contact">
@@ -56,6 +55,22 @@ $default_details = array(
                         </div>
                     <?php endforeach; ?>
                 <?php endif; ?>
+            </div>
+
+            <div class="sui-contact__details">
+                <?php foreach ( sui_contacts() as $c ) : ?>
+                    <div class="sui-contact__row">
+                        <span class="sui-contact__icon"><?php echo $icons['phone']; // phpcs:ignore ?></span>
+                        <span class="sui-contact__meta">
+                            <span class="sui-contact__row-label"><?php echo esc_html( $c['name'] . ' — ' . $c['role'] ); ?></span>
+                            <span class="sui-contact__row-value">
+                                <a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $c['phone'] ) ); ?>"><?php echo esc_html( $c['phone'] ); ?></a>
+                                &nbsp;&middot;&nbsp;
+                                <a href="mailto:<?php echo esc_attr( $c['email'] ); ?>"><?php echo esc_html( $c['email'] ); ?></a>
+                            </span>
+                        </span>
+                    </div>
+                <?php endforeach; ?>
             </div>
 
             <?php if ( function_exists( 'have_rows' ) && have_rows( 'social_links' ) ) : ?>

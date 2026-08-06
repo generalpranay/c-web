@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'SUI_VERSION', '1.0.1' );
+define( 'SUI_VERSION', '1.2.0' );
 
 /* A) Theme support --------------------------------------------------------- */
 function sui_setup() {
@@ -98,6 +98,10 @@ function sui_enqueue_assets() {
     }
     if ( is_page_template( 'page-contact.php' ) || is_page( 'contact' ) ) {
         wp_enqueue_style( 'sui-contact', $dir . '/assets/css/contact.css', array( 'sui-base' ), $ver );
+    }
+    if ( is_page_template( 'page-privacy-policy.php' ) || is_page( 'privacy-policy' )
+      || is_page_template( 'page-terms-of-service.php' ) || is_page( 'terms-of-service' ) ) {
+        wp_enqueue_style( 'sui-legal', $dir . '/assets/css/legal.css', array( 'sui-base' ), $ver );
     }
 }
 add_action( 'wp_enqueue_scripts', 'sui_enqueue_assets' );
@@ -234,7 +238,7 @@ add_filter( 'script_loader_tag', 'sui_defer_scripts', 10, 2 );
 function sui_provision_site_content() {
     // Versioned guard: bumping the target below re-runs provisioning once on
     // sites provisioned by an older theme version (every step is idempotent).
-    if ( (int) get_option( 'sui_content_provisioned' ) >= 2 ) {
+    if ( (int) get_option( 'sui_content_provisioned' ) >= 3 ) {
         return;
     }
 
@@ -244,6 +248,8 @@ function sui_provision_site_content() {
         'meet-our-team' => array( 'title' => 'Meet Our Team', 'template' => 'page-team.php' ),
         'newsletter'    => array( 'title' => 'Newsletter',    'template' => 'page-newsletter.php' ),
         'contact'       => array( 'title' => 'Contact Us',    'template' => 'page-contact.php' ),
+        'privacy-policy'   => array( 'title' => 'Privacy Policy', 'template' => 'page-privacy-policy.php' ),
+        'terms-of-service' => array( 'title' => 'Terms of Use',   'template' => 'page-terms-of-service.php' ),
     );
 
     foreach ( $pages as $slug => $p ) {
@@ -263,6 +269,11 @@ function sui_provision_site_content() {
         if ( 'home' === $slug ) {
             update_option( 'show_on_front', 'page' );
             update_option( 'page_on_front', (int) $id );
+        }
+        // Registering the page with WordPress makes get_privacy_policy_url()
+        // resolve, which is what the footer link relies on.
+        if ( 'privacy-policy' === $slug ) {
+            update_option( 'wp_page_for_privacy_policy', (int) $id );
         }
     }
 
@@ -292,7 +303,7 @@ function sui_provision_site_content() {
     }
     flush_rewrite_rules();
 
-    update_option( 'sui_content_provisioned', 2 );
+    update_option( 'sui_content_provisioned', 3 );
 }
 // after_switch_theme covers fresh activations; admin_init covers clones where
 // the theme is already active (the option guard makes the repeat call a no-op).
@@ -384,6 +395,10 @@ add_action( 'acf/init', 'sui_register_options_page' );
 /* F) ACF Field Groups (registered programmatically) ------------------------ */
 require get_template_directory() . '/inc/acf-fields.php';
 
+/* F2) Legal documents (Privacy Policy, Terms of Use) ----------------------- */
+require get_template_directory() . '/inc/legal-content.php';
+require get_template_directory() . '/inc/legal-template.php';
+
 /* I) Excerpt tuning -------------------------------------------------------- */
 add_filter( 'excerpt_length', function () { return 25; } );
 add_filter( 'excerpt_more', function () { return '&hellip;'; } );
@@ -401,8 +416,8 @@ add_filter( 'bloginfo', function ( $output, $show ) {
  * Output a team member's portrait.
  *
  * Resolution order: ACF "photo" field → WordPress featured image →
- * a deterministic picsum.photos portrait seeded by post ID (so each person
- * keeps a consistent unique stand-in until a real photo is uploaded).
+ * an initials monogram (see sui_monogram) — never a stock photograph of an
+ * unrelated person.
  *
  * @param int    $post_id     Team member post ID.
  * @param string $size        Registered image size for uploaded photos.
@@ -420,14 +435,49 @@ function sui_team_photo( $post_id, $size = 'sui-team-photo', $seed_prefix = 'sui
         echo get_the_post_thumbnail( $post_id, $size, array( 'loading' => 'lazy' ) );
         return;
     }
-    $seed = sanitize_title( $seed_prefix ) . '-' . (int) $post_id;
-    $url  = 'https://picsum.photos/seed/' . rawurlencode( $seed ) . '/' . (int) $w . '/' . (int) $h;
-    printf(
-        '<img src="%1$s" alt="%2$s" width="%3$d" height="%4$d" loading="lazy">',
-        esc_url( $url ),
-        esc_attr( get_the_title( $post_id ) . ' — portrait' ),
-        (int) $w,
-        (int) $h
+    // No photograph on file — render an on-brand initials monogram rather than
+    // a stock photograph of an unrelated person.
+    echo sui_monogram( get_the_title( $post_id ), $w, $h ); // phpcs:ignore WordPress.Security.EscapeOutput
+}
+
+/**
+ * Initials monogram used wherever a person has no photograph on file.
+ *
+ * Inline SVG so it scales to any container and picks up the M3 theme tokens
+ * (light/dark) without a second asset request.
+ *
+ * @param string $name Person's full name.
+ * @param int    $w    Nominal width (viewBox only; the SVG scales to its box).
+ * @param int    $h    Nominal height.
+ * @return string SVG markup.
+ */
+function sui_monogram( $name, $w = 600, $h = 750 ) {
+    $clean = trim( wp_strip_all_tags( (string) $name ) );
+    $parts = array_values( array_filter( preg_split( '/\s+/', $clean ) ) );
+
+    $initials = '';
+    if ( $parts ) {
+        $initials .= mb_substr( $parts[0], 0, 1 );
+        if ( count( $parts ) > 1 ) {
+            $initials .= mb_substr( (string) end( $parts ), 0, 1 );
+        }
+    }
+    $initials = $initials ? mb_strtoupper( $initials ) : '&mdash;';
+
+    $w = max( 1, (int) $w );
+    $h = max( 1, (int) $h );
+    $size = (int) round( min( $w, $h ) * 0.40 );
+
+    return sprintf(
+        '<svg class="sui-monogram" viewBox="0 0 %1$d %2$d" width="%1$d" height="%2$d" role="img" aria-label="%3$s" preserveAspectRatio="xMidYMid slice" focusable="false">'
+        . '<rect class="sui-monogram__bg" width="100%%" height="100%%"/>'
+        . '<text class="sui-monogram__text" x="50%%" y="50%%" dy=".34em" text-anchor="middle" font-size="%4$d">%5$s</text>'
+        . '</svg>',
+        $w,
+        $h,
+        esc_attr( $clean ),
+        $size,
+        esc_html( $initials )
     );
 }
 
@@ -508,4 +558,115 @@ class SUI_Mobile_Nav_Walker extends Walker_Nav_Menu {
         $active_class = $is_active ? 'text-secondary font-semibold' : 'text-on-surface-variant';
         $output .= '<a class="' . esc_attr( $active_class ) . ' font-label-md text-label-md py-3 border-b border-outline-variant block" href="' . esc_url( $item->url ) . '">' . esc_html( $item->title ) . '</a>';
     }
+}
+
+/* Company data ------------------------------------------------------------- *
+ * Source of truth: "Sahtu United Website Info" (client-supplied). These arrays
+ * back the default rendering of the About, Team and Contact templates so the
+ * site is correct straight out of a clone, with no database content required.
+ * ------------------------------------------------------------------------- */
+
+/**
+ * Management team and Board of Directors.
+ *
+ * @param string $department 'executive' or 'board'.
+ * @return array[] Each: name, role, org, meta.
+ */
+function sui_default_team( $department = 'executive' ) {
+    $people = array(
+        'executive' => array(
+            array(
+                'name' => 'James Pope',
+                'role' => 'General Manager',
+                'org'  => '',
+                'meta' => 'gm@sahtu.org',
+            ),
+            array(
+                'name' => 'Sarah Baker',
+                'role' => 'Local Manager',
+                'org'  => '',
+                'meta' => 'site@sahtu.org',
+            ),
+            array(
+                'name' => 'Gail Leonardis',
+                'role' => 'Finance Manager',
+                'org'  => '',
+                'meta' => 'finance@sahtu.org',
+            ),
+        ),
+        'board' => array(
+            array(
+                'name' => 'Danny Gaudet',
+                'role' => 'Director',
+                'org'  => 'Techiq Ltd.',
+                'meta' => '',
+            ),
+            array(
+                'name' => 'Robert Overvold',
+                'role' => 'Director',
+                'org'  => 'Fort Good Hope Metis Development Corporation',
+                'meta' => '',
+            ),
+            array(
+                'name' => 'Clarence Campbell',
+                'role' => 'Director',
+                'org'  => 'Mackay Range Development Corporation',
+                'meta' => '',
+            ),
+            array(
+                'name' => 'Arnold Gaudet',
+                'role' => 'Director',
+                'org'  => 'Fort Norman Metis Development Corporation',
+                'meta' => '',
+            ),
+        ),
+    );
+
+    return isset( $people[ $department ] ) ? $people[ $department ] : array();
+}
+
+/**
+ * The four shareholder corporations and their owning bodies.
+ */
+function sui_shareholders() {
+    return array(
+        array( 'name' => 'Techiq Ltd.',                                'owner' => 'Deline Got’ine Government' ),
+        array( 'name' => 'Fort Good Hope Metis Development Corporation','owner' => 'Fort Good Hope Metis Nation Local #54 Land Corporation' ),
+        array( 'name' => 'Mackay Range Development Corporation',        'owner' => 'Tulita Land Corporation' ),
+        array( 'name' => 'Fort Norman Metis Development Corporation',   'owner' => 'Fort Norman Metis Community' ),
+    );
+}
+
+/**
+ * Active joint venture agreements.
+ */
+function sui_joint_ventures() {
+    return array(
+        array(
+            'name'    => 'Tu Dedewe',
+            'partner' => 'Sahtu United / Waterline',
+            'term'    => 'December 2025 to present',
+        ),
+        array(
+            'name'    => 'Sahtu United / Northridge Contracting Ltd.',
+            'partner' => 'Northridge Contracting Ltd.',
+            'term'    => 'July 2025 to present',
+        ),
+        array(
+            'name'    => 'Tlegohti JV',
+            'partner' => 'Sahtu United Incorporated / Parsons Inc.',
+            'term'    => '2018 to present',
+        ),
+    );
+}
+
+/**
+ * Office contacts. Keep in sync with the Contact page.
+ */
+function sui_contacts() {
+    return array(
+        array( 'name' => 'James Pope',     'role' => 'General Manager', 'phone' => '867-621-0116', 'email' => 'gm@sahtu.org' ),
+        array( 'name' => 'Sarah Baker',    'role' => 'Local Manager',   'phone' => '867-621-0139', 'email' => 'site@sahtu.org' ),
+        array( 'name' => 'Gail Leonardis', 'role' => 'Finance Manager', 'phone' => '867-444-0695', 'email' => 'finance@sahtu.org' ),
+    );
 }

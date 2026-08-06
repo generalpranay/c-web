@@ -18,7 +18,7 @@ get_header();
       <?php echo esc_html( sui_get_field( 'newsletter_title', get_the_ID(), 'The Sahtu Report' ) ); ?>
     </h1>
     <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
-      <?php echo esc_html( sui_get_field( 'newsletter_subtitle', get_the_ID(), 'Quarterly insights and updates from Sahtu United Incorporated, focusing on regional governance, corporate responsibility, and community impact.' ) ); ?>
+      <?php echo esc_html( sui_get_field( 'newsletter_subtitle', get_the_ID(), 'News and updates from Sahtu United Incorporated.' ) ); ?>
     </p>
   </div>
 
@@ -70,7 +70,7 @@ get_header();
                alt="Corporate meeting — quarterly review" loading="lazy">
         </div>
         <p class="font-body-md text-body-md text-on-surface-variant mt-stack-sm">
-          Publish a post in the &ldquo;newsletter&rdquo; category to feature it here as the quarterly headline story.
+No newsletter has been published yet. Publish a post in the &ldquo;newsletter&rdquo; category to feature it here.
         </p>
       </article>
       <?php endif; ?>
@@ -107,7 +107,7 @@ get_header();
             for ( $g = 0; $g < 2; $g++ ) : ?>
             <article class="bg-surface-container-lowest border border-outline-variant p-stack-sm rounded">
               <span class="font-label-sm text-label-sm text-on-surface-variant block mb-2"><?php echo esc_html( wp_date( 'F j, Y' ) ); ?></span>
-              <h4 class="font-headline-md text-headline-md text-primary mb-2">Governance update headline</h4>
+              <h4 class="font-headline-md text-headline-md text-primary mb-2">Governance update headline [placeholder]</h4>
               <p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4">Assign posts to the &ldquo;governance-news&rdquo; category to populate this column.</p>
               <a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="#">Details &rarr;</a>
             </article>
@@ -137,10 +137,10 @@ get_header();
           ?>
         </div>
         <p class="font-body-md text-body-md text-on-surface-variant mb-4 italic">
-          &ldquo;<?php echo esc_html( sui_get_field( 'boardroom_quote', 'option', 'As we navigate the complexities of this quarter, our focus remains steadfast on regulatory excellence and community trust. The decisions we make today lay the foundation for a resilient tomorrow.' ) ); ?>&rdquo;
+          <?php echo esc_html( sui_get_field( 'boardroom_quote', 'option', 'Add a message from the Board under Site Settings to display it here.' ) ); ?>
         </p>
         <p class="font-label-sm text-label-sm text-primary uppercase tracking-widest">
-          &mdash; <?php echo esc_html( sui_get_field( 'boardroom_attribution', 'option', 'The Executive Committee' ) ); ?>
+          <?php echo esc_html( sui_get_field( 'boardroom_attribution', 'option', '' ) ); ?>
         </p>
       </div>
 
@@ -152,7 +152,7 @@ get_header();
              loading="lazy">
         <h4 class="font-headline-md text-headline-md font-semibold mb-2">Institutional Integrity</h4>
         <p class="font-body-md text-body-md text-on-primary-container text-sm">
-          <?php echo esc_html( sui_get_field( 'brand_tagline', 'option', 'Committed to transparent governance and sustainable enterprise since 1984.' ) ); ?>
+          <?php echo esc_html( sui_get_field( 'brand_tagline', 'option', 'Owned by four beneficiary corporations of the Sahtu Dene and Metis Comprehensive Land Claim Agreement.' ) ); ?>
         </p>
       </div>
 
@@ -174,14 +174,9 @@ get_header();
                     </li>';
             }
           } else {
-            foreach ( array( 'Q2 2024 Report', 'Q1 2024 Report', '2023 Annual Summary' ) as $label ) {
-              echo '<li class="border-b border-outline-variant/30 py-2">
-                      <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary flex items-center justify-between" href="#">
-                        ' . esc_html( $label ) . '
-                        <span class="material-symbols-outlined text-sm" aria-hidden="true">download</span>
-                      </a>
-                    </li>';
-            }
+            echo '<li class="py-2"><span class="font-body-md text-body-md text-on-surface-variant">'
+                 . esc_html__( 'No archived reports have been added yet.', 'sahtu-institutional' )
+                 . '</span></li>';
           }
           ?>
         </ul>

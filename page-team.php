@@ -35,8 +35,8 @@ if ( ! function_exists( 'sui_team_query' ) ) {
 
 $exec        = sui_team_query( 'executive' );
 $board       = sui_team_query( 'board' );
-$exec_count  = (int) $exec->post_count;
-$board_count = (int) $board->post_count;
+$exec_count  = (int) $exec->post_count  ? (int) $exec->post_count  : count( sui_default_team( 'executive' ) );
+$board_count = (int) $board->post_count ? (int) $board->post_count : count( sui_default_team( 'board' ) );
 ?>
 
 <!-- ─── HERO ─── -->
@@ -47,25 +47,25 @@ $board_count = (int) $board->post_count;
       <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-xs">Leadership &amp; Governance</span>
     </div>
     <h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary max-w-3xl leading-tight">
-      The people entrusted with our shared legacy.
+      Management and Board of Directors.
     </h1>
     <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mt-6">
-      An executive team accountable to an independent Board of Directors — bound by a single mandate: disciplined stewardship of the region's heritage, resources, and prosperity.
+      Sahtu United is run by a small management team in Norman Wells and governed by a Board of Directors on which each of our four shareholder corporations holds one seat.
     </p>
 
     <!-- Quick stats -->
     <div class="flex flex-wrap gap-10 mt-12">
       <div>
         <span class="font-display-lg text-display-lg text-secondary block leading-none"><?php echo esc_html( $exec_count ? $exec_count : '—' ); ?></span>
-        <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-xs">Executive Officers</span>
+        <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-xs">Management</span>
       </div>
       <div>
         <span class="font-display-lg text-display-lg text-secondary block leading-none"><?php echo esc_html( $board_count ? $board_count : '—' ); ?></span>
         <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-xs">Board Directors</span>
       </div>
       <div>
-        <span class="font-display-lg text-display-lg text-secondary block leading-none">100%</span>
-        <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-xs">Independently Audited</span>
+        <span class="font-display-lg text-display-lg text-secondary block leading-none">4</span>
+        <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-xs">Shareholder Corporations</span>
       </div>
     </div>
   </div>
@@ -77,8 +77,8 @@ $board_count = (int) $board->post_count;
 <section class="w-full bg-surface py-24 border-b border-outline-variant">
   <div class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop">
     <div class="flex items-end justify-between mb-12 border-b-2 border-primary pb-4">
-      <h2 class="font-headline-lg text-headline-lg text-primary uppercase tracking-tight">Executive Leadership</h2>
-      <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-xs hidden sm:block">Operational Stewardship</span>
+      <h2 class="font-headline-lg text-headline-lg text-primary uppercase tracking-tight">Management</h2>
+      <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-xs hidden sm:block">Norman Wells Office</span>
     </div>
 
     <?php if ( $exec->have_posts() ) : ?>
@@ -117,9 +117,22 @@ $board_count = (int) $board->post_count;
         <?php endwhile; wp_reset_postdata(); ?>
       </div>
     <?php else : ?>
-      <div class="border border-dashed border-outline-variant rounded-xl p-12 text-center">
-        <span class="material-symbols-outlined text-secondary text-4xl mb-3" aria-hidden="true">groups</span>
-        <p class="font-body-md text-body-md text-on-surface-variant">Add Team Members with the <strong class="text-primary">Executive</strong> department to populate this section.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+        <?php foreach ( sui_default_team( 'executive' ) as $person ) : ?>
+        <article class="flex flex-col bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+          <div class="block aspect-[4/5] overflow-hidden bg-surface-container">
+            <?php echo sui_monogram( $person['name'], 600, 750 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+          </div>
+          <div class="p-6 flex flex-col gap-2 flex-1">
+            <h3 class="font-headline-md text-headline-md text-primary"><?php echo esc_html( $person['name'] ); ?></h3>
+            <p class="font-label-md text-label-md text-secondary uppercase tracking-wider text-xs"><?php echo esc_html( $person['role'] ); ?></p>
+            <?php if ( $person['meta'] ) : ?>
+              <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors mt-2 text-sm break-all"
+                 href="mailto:<?php echo esc_attr( $person['meta'] ); ?>"><?php echo esc_html( $person['meta'] ); ?></a>
+            <?php endif; ?>
+          </div>
+        </article>
+        <?php endforeach; ?>
       </div>
     <?php endif; ?>
   </div>
@@ -130,7 +143,7 @@ $board_count = (int) $board->post_count;
   <div class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop">
     <div class="flex items-end justify-between mb-12 border-b-2 border-primary pb-4">
       <h2 class="font-headline-lg text-headline-lg text-primary uppercase tracking-tight">Board of Directors</h2>
-      <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-xs hidden sm:block">Independent Oversight</span>
+      <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-xs hidden sm:block">One Seat Per Shareholder</span>
     </div>
 
     <?php if ( $board->have_posts() ) : ?>
@@ -162,9 +175,21 @@ $board_count = (int) $board->post_count;
         <?php endwhile; wp_reset_postdata(); ?>
       </div>
     <?php else : ?>
-      <div class="border border-dashed border-outline-variant rounded-xl p-12 text-center">
-        <span class="material-symbols-outlined text-secondary text-4xl mb-3" aria-hidden="true">gavel</span>
-        <p class="font-body-md text-body-md text-on-surface-variant">Add Team Members with the <strong class="text-primary">Board</strong> department to populate this section.</p>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-gutter">
+        <?php foreach ( sui_default_team( 'board' ) as $person ) : ?>
+        <article class="flex flex-col bg-surface border border-outline-variant rounded-xl overflow-hidden">
+          <div class="block aspect-square overflow-hidden bg-surface-container">
+            <?php echo sui_monogram( $person['name'], 500, 500 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+          </div>
+          <div class="p-4 flex flex-col gap-1">
+            <h3 class="font-headline-md text-headline-md text-primary text-base leading-tight"><?php echo esc_html( $person['name'] ); ?></h3>
+            <p class="font-label-md text-label-md text-secondary uppercase tracking-wider text-[10px]"><?php echo esc_html( $person['role'] ); ?></p>
+            <?php if ( $person['org'] ) : ?>
+              <p class="font-body-md text-body-md text-on-surface-variant mt-1 text-xs leading-relaxed">Representing <?php echo esc_html( $person['org'] ); ?></p>
+            <?php endif; ?>
+          </div>
+        </article>
+        <?php endforeach; ?>
       </div>
     <?php endif; ?>
   </div>
@@ -174,8 +199,8 @@ $board_count = (int) $board->post_count;
 <section class="w-full bg-primary dark:bg-surface-container-lowest border-t border-primary dark:border-outline-variant">
   <div class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop py-16 flex flex-col md:flex-row md:items-center justify-between gap-8">
     <div>
-      <h2 class="font-headline-lg text-headline-lg text-on-primary dark:text-on-surface mb-2">Partner with a governed institution.</h2>
-      <p class="font-body-md text-body-md text-on-primary-fixed-variant dark:text-on-surface-variant max-w-xl">Our leadership welcomes inquiries from communities, partners, and prospective board candidates.</p>
+      <h2 class="font-headline-lg text-headline-lg text-on-primary dark:text-on-surface mb-2">Talk to our office.</h2>
+      <p class="font-body-md text-body-md text-primary-fixed-dim dark:text-on-surface-variant max-w-xl">For joint venture, contracting or general enquiries, contact the Norman Wells office directly.</p>
     </div>
     <a href="<?php echo esc_url( sui_page_url( 'contact' ) ); ?>"
        class="shrink-0 px-8 py-4 bg-secondary text-on-secondary rounded font-label-md text-label-md hover:bg-on-secondary-container transition-colors inline-flex items-center gap-2 w-max">
